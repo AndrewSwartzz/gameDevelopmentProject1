@@ -1,0 +1,91 @@
+[gd_scene load_steps=14 format=3 uid="uid://bvxa5y4aiqcxr"]
+
+[ext_resource type="Script" uid="uid://r2pqkcpq6v1h" path="res://scripts/area_2d.gd" id="1_8uoit"]
+[ext_resource type="Texture2D" uid="uid://cp675j7p8k5ed" path="res://assets/brackeys_platformer_assets 2/sprites/slime_green.png" id="2_xtppn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3ojf"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pim7"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1by7"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adoqh"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm8ha"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3js1q"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i81bi"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s834r"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nwrq"]
+atlas = ExtResource("2_xtppn")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_inu6v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3ojf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pim7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1by7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adoqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lm8ha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3js1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i81bi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s834r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5nwrq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_koyk7"]
+radius = 7.071068
+
+[node name="Area2D" type="CharacterBody2D"]
+script = ExtResource("1_8uoit")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -4.9999995)
+scale = Vector2(1, 0.9583333)
+sprite_frames = SubResource("SpriteFrames_inu6v")
+autoplay = "default"
+frame_progress = 0.25276887
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_koyk7")
